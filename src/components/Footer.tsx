@@ -1,0 +1,46 @@
+import Link from "next/link";
+import Logo from "./Logo";
+import { AKTIVA, CHECKED_AT } from "@/lib/tjanster";
+import { datum } from "@/lib/format";
+
+export default function Footer() {
+  return (
+    <footer className="bg-ink text-white/70 mt-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-10">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+          <div>
+            <Logo dark />
+            <p className="mt-4 max-w-sm leading-relaxed">
+              Oberoende jämförelse av tjänsterna som låter ditt hembatteri tjäna pengar på elnätets flexmarknader.
+            </p>
+          </div>
+          <div>
+            <p className="text-white font-semibold mb-3">Tjänster</p>
+            <ul className="space-y-2">
+              {AKTIVA.map((t) => (
+                <li key={t.slug}>
+                  <Link href={`/tjanster/${t.slug}`} className="hover:text-white transition-colors">
+                    {t.namn} {t.produkt !== "Via partner" && <span className="text-white/45">– {t.produkt}</span>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-white font-semibold mb-3">Flexmarknad</p>
+            <ul className="space-y-2">
+              <li><Link href="/sa-fungerar-det" className="hover:text-white">Så fungerar flexmarknaden</Link></li>
+              <li><Link href="/#kalkylator" className="hover:text-white">Räkna på ditt batteri</Link></li>
+              <li><Link href="/om" className="hover:text-white">Om jämförelsen</Link></li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-white/10 mt-12 pt-6 text-sm text-white/50 leading-relaxed">
+          © {new Date().getFullYear()} Flexmarknad. Villkoren kontrollerades senast {datum(CHECKED_AT)}. Ersättningar för
+          stödtjänster varierar kraftigt – inget här är ett löfte om vad ditt batteri kommer att tjäna. Vi har inga
+          betalda samarbeten med tjänsterna som jämförs.
+        </div>
+      </div>
+    </footer>
+  );
+}

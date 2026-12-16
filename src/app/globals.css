@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  color: #0d2a2c;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: #c8f03c;
+  color: #0d2a2c;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors;
+}
+.btn-volt {
+  @apply btn bg-volt text-ink hover:bg-volt-dark;
+}
+.btn-ink {
+  @apply btn bg-ink text-white hover:bg-deep-light;
+}
+.btn-ghost {
+  @apply btn border-2 border-ink/15 text-ink hover:border-ink/40 bg-white;
+}
+
+.eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.18em] text-grid;
+}
+
+.card {
+  @apply bg-white rounded-3xl border border-ink/10 shadow-[0_1px_0_rgba(13,42,44,0.04),0_8px_24px_-12px_rgba(13,42,44,0.18)];
+}
+
+/* Löpande text på informationssidor. */
+.article {
+  @apply text-[1.0625rem];
+}
+.article :where(h2):not(:where(.not-prose, .not-prose *)) {
+  @apply text-2xl sm:text-[1.75rem] font-extrabold text-ink mt-12 mb-3 leading-tight;
+}
+.article :where(h3):not(:where(.not-prose, .not-prose *)) {
+  @apply text-lg font-bold text-ink mt-6 mb-1.5;
+}
+.article :where(p):not(:where(.not-prose, .not-prose *)) {
+  @apply text-ink/80 leading-relaxed mb-4;
+}
+.article :where(ul):not(:where(.not-prose, .not-prose *)),
+.article :where(ol):not(:where(.not-prose, .not-prose *)) {
+  @apply text-ink/80 leading-relaxed mb-5 pl-6 space-y-2;
+}
+.article :where(ul):not(:where(.not-prose, .not-prose *)) {
+  @apply list-disc marker:text-grid;
+}
+.article :where(ol):not(:where(.not-prose, .not-prose *)) {
+  @apply list-decimal marker:font-bold marker:text-grid;
+}
+.article :where(a):not(:where(.not-prose, .not-prose *)) {
+  @apply text-grid font-medium underline decoration-grid/40 underline-offset-[3px] hover:decoration-grid;
+}
+.article :where(strong):not(:where(.not-prose, .not-prose *)) {
+  @apply text-ink font-semibold;
+}
