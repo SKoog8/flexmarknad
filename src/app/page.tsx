@@ -48,7 +48,7 @@ const FAQ = [
   },
   {
     q: "Måste jag byta elavtal?",
-    a: "Det beror på tjänsten. Hos CheckWatt kan du behålla de flesta elavtal. Tibber, Greenely, Svea Solar, Varberg Energi och Flower kräver att du har deras elavtal (Flower via partnern Rebel Flex).",
+    a: "Det beror på tjänsten. Hos CheckWatt kan du behålla ett kompatibelt elhandelsavtal; kontrollera elbolaget i ditt elområde. Tibber, Greenely, Svea Solar, Varberg Energi och Flower kräver att du har deras elavtal (Flower via partnern Rebel Flex).",
   },
   {
     q: "Kan jag byta tjänst senare?",
@@ -98,8 +98,7 @@ export default function Home() {
         <p className="eyebrow">Steg 1</p>
         <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold">Vilka tjänster fungerar för ditt hus?</h2>
         <p className="mt-3 text-ink/70 max-w-2xl mb-8">
-          Det är oftast tekniken som avgör. Välj elområde och märke på batteriet eller växelriktaren, så ser du vilka
-          tjänster som är möjliga.
+          Det är oftast tekniken som avgör. Välj elområde och märke på batteriet eller växelriktaren, så får du en preliminär lista över kandidater och krav att kontrollera.
         </p>
         <Hitta />
       </section>
@@ -135,10 +134,10 @@ export default function Home() {
                     </Link>
                   </td>
                   <td className="px-4 py-4">
-                    {t.andelTal !== null ? <span className="font-extrabold text-grid text-lg">{Math.round(t.andelTal * 100)} %</span> : <span className="text-ink/70">{t.andel.split(" – ")[0]}</span>}
+                    {t.andelTal !== null ? <span className="font-extrabold text-grid text-lg">{Math.round(t.andelTal * 100)} %{t.slug === "checkwatt" && <span className="block text-xs font-normal text-ink/70">före avgift från balansansvarig</span>}</span> : <span className="text-ink/70">{t.andel.split(" – ")[0]}</span>}
                   </td>
                   <td className="px-4 py-4 text-ink/80">{t.manadsavgift}</td>
-                  <td className="px-4 py-4">{t.status === "avslutad" ? "–" : t.elavtalKrav === null ? <Chip>Valfritt</Chip> : <span className="text-ink/80">{t.elavtalKrav}</span>}</td>
+                  <td className="px-4 py-4">{t.status === "avslutad" ? "–" : t.elavtalKrav === null ? <Chip>Kompatibelt avtal</Chip> : <span className="text-ink/80">{t.elavtalKrav}</span>}</td>
                   <td className="px-4 py-4 text-ink/80 whitespace-nowrap">{t.elomraden.length === 4 ? "Alla" : t.elomraden.join(", ") || "–"}</td>
                   <td className="px-4 py-4 text-ink/80">{t.hardvaraKort ?? (t.hardvara ? t.hardvara.split(",")[0] : t.status === "avslutad" ? "–" : "Behövs inte")}</td>
                 </tr>

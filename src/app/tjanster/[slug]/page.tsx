@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ["Elavtal", t.elavtalKrav ?? "Du kan behålla ditt elavtal (om elbolaget finns på tjänstens lista)"],
     ["Elområden", <>{t.elomraden.length === 4 ? "SE1–SE4" : t.elomraden.join(", ") || "–"}{t.elomradenNot && <span className="block text-sm text-ink/55 mt-1">{t.elomradenNot}</span>}</>],
     ["Extra utrustning", t.hardvara ?? "Ingen"],
-    ["Kräver solceller", t.kraverSolceller ? "Ja" : "Nej"],
+    ["Kräver solceller", t.solcellerNot ?? (t.kraverSolceller ? "Ja" : "Nej")],
     ["Elbil eller laddbox", t.elbil ? "Kan också vara med" : "Nej"],
   ];
 
@@ -133,7 +133,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </section>
 
       <section className="mt-12 text-sm text-ink/60">
-        <p className="font-semibold text-ink mb-2">Källor (kontrollerade {datum(t.checkedAt)})</p>
+        <p className="font-semibold text-ink mb-2">Källor (senaste fullständiga genomgång {datum(t.checkedAt)})</p>
         <ul className="space-y-1">
           {t.kallor.map((k) => <li key={k.url}><a className="underline hover:text-grid" href={k.url}>{k.namn}</a></li>)}
         </ul>

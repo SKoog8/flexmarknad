@@ -62,8 +62,8 @@ export default function Kalkylator() {
       </div>
 
       <div className="card p-6">
-        <p className="font-bold text-lg">Illustration av avgifter per år</p>
-        <p className="text-sm text-ink/60 mb-5">Alla rader antar samma bruttoersättning; det är inte en prognos eller rangordning av verklig lönsamhet. Elavtal, styrbox, energikostnader och skatt ingår inte.</p>
+        <p className="font-bold text-lg">Räkneexempel före övriga avgifter per år</p>
+        <p className="text-sm text-ink/60 mb-5">Alla rader antar samma bruttoersättning; det är inte en prognos eller rangordning av verklig lönsamhet. Bara visad intäktsandel och fast tjänsteavgift är inräknade. Övriga avgifter, elavtal, styrbox, energikostnader och skatt ingår inte.</p>
         <ul className="space-y-4">
           {rader.map(({ t, netto }) => (
             <li key={t.slug}>
@@ -81,6 +81,7 @@ export default function Kalkylator() {
               ) : (
                 <p className="mt-1 text-xs text-ink/50 pl-11">{t.andel}</p>
               )}
+              {t.slug === "checkwatt" && netto !== null && <p className="mt-2 text-sm text-ink/75">Beloppet är före avgift från balansansvarig. CheckWatt anger att den normalt är 5–10 % av intäkterna från stödtjänster. Vi räknar inte av den eftersom underlag och avgiftsordning kan variera. <a className="underline text-grid" href="https://checkwatt.com/sv/faq-vanliga-fragor/">CheckWatts villkor</a>.</p>}
             </li>
           ))}
         </ul>
