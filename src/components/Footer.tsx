@@ -31,6 +31,8 @@ export default function Footer() {
             <ul className="space-y-2">
               <li><Link href="/sa-fungerar-det" className="hover:text-white">Så fungerar flexmarknaden</Link></li>
               <li><Link href="/#kalkylator" className="hover:text-white">Räkna på ditt batteri</Link></li>
+              <li><Link href="/guider/fcr-d-och-fcr-n" className="hover:text-white">FCR-D och FCR-N</Link></li>
+              <li><Link href="/guider/jamfor-aggregator" className="hover:text-white">Jämför aggregatoravtal</Link></li>
               <li><Link href="/om" className="hover:text-white">Om jämförelsen</Link></li>
             </ul>
           </div>

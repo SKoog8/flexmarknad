@@ -10,8 +10,8 @@ export const metadata = pageMetadata(
 
 const MARKNADER = [
   { namn: "FCR-D upp och ned", farg: "bg-mint", text: "Störningsreserv. Aktiveras automatiskt när frekvensen avviker mer än 0,1 Hz, till exempel när ett kraftverk löser ut. Batteriet står mest i beredskap – det är den vanligaste tjänsten för hembatterier." },
-  { namn: "FCR-N", farg: "bg-sky", text: "Normaldriftsreserv. Jämnar ut de små svängningarna runt 50 Hz hela tiden. Ger fler laddcykler men har haft något stabilare priser än FCR-D." },
-  { namn: "aFRR och mFRR", farg: "bg-butter", text: "Långsammare reserver som återställer frekvensen efter en störning. mFRR aktiveras manuellt. Några aggregatorer, till exempel Greenely och CheckWatt, säljer dem också." },
+  { namn: "FCR-N", farg: "bg-sky", text: "Normaldriftsreserv. Jämnar ut de små svängningarna runt 50 Hz hela tiden. Behöver utrymme för att både ladda och ladda ur." },
+  { namn: "aFRR och mFRR", farg: "bg-butter", text: "Långsammare reserver som återställer frekvensen efter en störning. mFRR är en frekvensåterställningsreserv. Några aggregatorer, till exempel Greenely och CheckWatt, säljer dem också." },
   { namn: "Lokal flexibilitet", farg: "bg-clay", text: "Ditt nätbolag köper minskad effekt under de kallaste vinterdagarna, när ledningarna är hårt belastade. Finns bara i vissa områden." },
 ];
 
@@ -27,10 +27,7 @@ export default function Page() {
 
       <h2>Varför behövs en aggregator?</h2>
       <p>
-        Svenska kraftnät köper stödtjänster i block på minst 0,1 MW, alltså 100 kW. Ett villabatteri har oftast 5–15 kW.
-        En aggregator samlar därför tusentals batterier i ett virtuellt kraftverk och säljer dem via en så kallad BSP,
-        en leverantör av balanstjänster med avtal mot Svenska kraftnät. Både BSP:n och aggregatorn tar sin del innan
-        resten betalas till dig.
+        En aggregator samlar resurser från hushåll i ett virtuellt kraftverk och erbjuder dem via en BSP, en leverantör av balanstjänster med avtal mot Svenska kraftnät. Ersättningen till hushållet beror på det egna avtalet.
       </p>
 
       <h2>Marknaderna ditt batteri kan sälja på</h2>
@@ -45,8 +42,7 @@ export default function Page() {
 
       <h2>Så räknas ersättningen</h2>
       <p>
-        Du får betalt för <strong>effekten</strong> (kW) som står i beredskap, timme för timme – inte för hur mycket
-        lagring (kWh) batteriet har. Ersättningen betalas även när batteriet inte behövs. Tre saker avgör vad du får:
+        Kapacitetsersättning på reservmarknaden beräknas utifrån upphandlad effekt; för FCR-N hanteras även aktiverad energi. Hushållets ersättning kan vara utformad på andra sätt enligt det egna avtalet. Tre saker avgör vad du får:
       </p>
       <ol>
         <li><strong>Marknadspriset.</strong> Det sätts i auktioner och har fallit kraftigt sedan 2022.</li>
@@ -66,14 +62,15 @@ export default function Page() {
       <h2>Effektavgiften</h2>
       <p>
         Laddar batteriet från nätet samtidigt som huset drar mycket kan din toppeffekt öka. Har ditt nätbolag en
-        effektavgift, kontrollera att tjänsten tar hänsyn till det. Många nätbolag har dock pausat eller tagit bort
-        effektavgiften under 2026.
+        effektavgift, kontrollera att tjänsten tar hänsyn till det. Kontrollera aktuell tariff hos ditt eget nätbolag.
       </p>
 
       <div className="not-prose mt-10">
         <Link href="/#hitta" className="btn-ink">Hitta tjänst för ditt batteri <IconArrow /></Link>
       </div>
 
+      <h2>Fördjupa dig</h2>
+      <ul><li><Link href="/guider/fcr-d-och-fcr-n">FCR-D och FCR-N – skillnader för ditt batteri</Link></li><li><Link href="/guider/jamfor-aggregator">Checklista för att jämföra aggregatorer</Link></li></ul>
       <h2>Källor</h2>
       <ul>
         <li><a href="https://www.svk.se/om-kraftsystemet/om-systemansvaret/verktyg-for-systemdrift/stodtjanster-och-avhjalpande-atgarder/sa-kan-du-som-privatperson-bidra-med-stodtjanster/">Svenska kraftnät: Så kan du som privatperson bidra med stödtjänster</a></li>

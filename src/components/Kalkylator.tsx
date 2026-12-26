@@ -29,7 +29,7 @@ export default function Kalkylator() {
   return (
     <div className="grid lg:grid-cols-[360px_1fr] gap-6">
       <div className="card p-6 h-fit">
-        <Slider label="Batteriets effekt" value={kw} min={3} max={20} step={1} unit="kW" onChange={setKw} hint="Det är effekten (kW) som betalas, inte lagringen." />
+        <Slider label="Antagen säljbar effekt" value={kw} min={3} max={20} step={1} unit="kW" onChange={setKw} hint="Säljbar, godkänd effekt kan vara lägre än växelriktarens märkeffekt." />
         <Slider label="Batteriets storlek" value={kwh} min={5} max={30} step={1} unit="kWh" onChange={setKwh} />
         <Slider
           label="Tillgänglig för stödtjänster"
@@ -56,14 +56,14 @@ export default function Kalkylator() {
           ))}
         </div>
         <div className="mt-6 rounded-2xl bg-ink text-white p-4">
-          <p className="text-sm text-white/60">Batteriet tjänar totalt, före avgifter</p>
+          <p className="text-sm text-white/60">Hypotetisk bruttoersättning före avgifter</p>
           <p className="text-3xl font-extrabold text-volt">{kr(brutto)}<span className="text-base font-semibold text-white/60"> /år</span></p>
         </div>
       </div>
 
       <div className="card p-6">
-        <p className="font-bold text-lg">Vad du får behålla per år</p>
-        <p className="text-sm text-ink/60 mb-5">Efter tjänstens andel och fasta avgift. Elavtalets egen avgift och styrboxar är inte med.</p>
+        <p className="font-bold text-lg">Illustration av avgifter per år</p>
+        <p className="text-sm text-ink/60 mb-5">Alla rader antar samma bruttoersättning; det är inte en prognos eller rangordning av verklig lönsamhet. Elavtal, styrbox, energikostnader och skatt ingår inte.</p>
         <ul className="space-y-4">
           {rader.map(({ t, netto }) => (
             <li key={t.slug}>

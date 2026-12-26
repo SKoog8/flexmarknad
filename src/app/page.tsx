@@ -33,7 +33,7 @@ const STEG = [
     icon: IconCoins,
     farg: "bg-clay text-[#9a3412]",
     titel: "Du får betalt",
-    text: "Ersättningen betalas för beredskapen, även när batteriet inte behövs. Aggregatorn tar sin del först.",
+    text: "Ersättning kan betalas för upphandlad beredskap. Vad du får beror på ditt avtal med tjänsteleverantören.",
   },
 ];
 
@@ -52,7 +52,7 @@ const FAQ = [
   },
   {
     q: "Kan jag byta tjänst senare?",
-    a: "Avtalsmässigt brukar det gå med högst en månads uppsägning. Det svåra är tekniken: din kombination av batteri och växelriktare kanske bara fungerar med en eller två tjänster, och du kan behöva byta elavtal eller köpa en styrbox.",
+    a: "Kontrollera bindningstid och uppsägningstid i det avtal du vill byta från. Det svåra är tekniken: din kombination av batteri och växelriktare kanske bara fungerar med en eller två tjänster, och du kan behöva byta elavtal eller köpa en styrbox.",
   },
   {
     q: "Sliter stödtjänster på batteriet?",
@@ -60,7 +60,7 @@ const FAQ = [
   },
   {
     q: "Får jag behålla grön teknik-avdraget om batteriet säljer stödtjänster?",
-    a: "Ja, enligt Skatteverket behåller du avdraget även om batteriet ibland används för stödtjänster, så länge det också lagrar din egen solel. Utan solceller får du inte avdraget för batteriet.",
+    a: "Skatteverket anger att batteriet helt eller delvis ska användas för lagring av egenproducerad el. Övriga krav för skattereduktion måste också vara uppfyllda; kontrollera din installation mot aktuella regler.",
   },
 ];
 
@@ -76,7 +76,7 @@ export default function Home() {
               Låt ditt hembatteri <span className="relative whitespace-nowrap">tjäna pengar<svg className="absolute -bottom-1 left-0 w-full h-2.5" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c30-6 60-6 98-2s70 2 98-4" fill="none" stroke="#c8f03c" strokeWidth="6" strokeLinecap="round" /></svg></span> – välj rätt tjänst
             </h1>
             <p className="mt-6 text-lg sm:text-xl text-ink/75 leading-relaxed max-w-xl">
-              Vi jämför alla tjänster i Sverige som säljer ditt batteris flexibilitet till elnätet: vad de tar betalt,
+              Vi jämför tjänster i Sverige som säljer ditt batteris flexibilitet till elnätet: vad de tar betalt,
               hur stor del av intäkterna du får behålla och vilka batterier som fungerar.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -85,8 +85,8 @@ export default function Home() {
             </div>
             <div className="mt-10 grid grid-cols-3 gap-3 max-w-lg">
               <Stat value={String(AKTIVA.length)} label="tjänster jämförda" />
-              <Stat value="0–50 %" label="tar tjänsterna av intäkten" />
-              <Stat value="−67 %" label="pris sedan 2022" />
+              <Stat value="kW" label="effekt som kan erbjudas" />
+              <Stat value="FCR" label="stödtjänster för elnätet" />
             </div>
           </div>
           <HeroArt className="w-full max-w-[560px] mx-auto drop-shadow-sm" />
@@ -186,7 +186,7 @@ export default function Home() {
           <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold">Priserna har rasat – räkna försiktigt</h2>
           <p className="mt-4 text-ink/75 leading-relaxed">
             Svenska kraftnät behöver ungefär lika mycket reserver som förut, men antalet batterier som vill sälja har
-            ökat kraftigt. Därför har ersättningen fallit fem år i rad. Låt stödtjänsterna vara en bonus – inte skälet
+            ökat kraftigt. Historiska prisnivåer har varierat kraftigt och sjunkit sedan toppen. Låt stödtjänsterna vara en bonus – inte skälet
             att köpa batteri.
           </p>
           <div className="mt-6 rounded-3xl bg-butter p-5 flex gap-4">
@@ -198,6 +198,15 @@ export default function Home() {
           </div>
         </div>
         <PrisDiagram />
+      </section>
+
+      {/* Fördjupning */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <p className="eyebrow">Guider</p><h2 className="mt-2 text-3xl sm:text-4xl font-extrabold">Förstå marknaden innan du väljer</h2>
+        <div className="grid sm:grid-cols-2 gap-4 mt-6">
+          <Link href="/guider/fcr-d-och-fcr-n" className="card p-6 hover:border-grid"><h3 className="font-extrabold text-xl">FCR-D eller FCR-N?</h3><p className="mt-2 text-ink/70">Skillnaderna i effekt, laddutrymme och ersättning för ditt batteri.</p><span className="mt-4 inline-block text-grid font-semibold">Läs guiden →</span></Link>
+          <Link href="/guider/jamfor-aggregator" className="card p-6 hover:border-grid"><h3 className="font-extrabold text-xl">Jämför aggregatoravtal</h3><p className="mt-2 text-ink/70">Sex frågor och ett räkneexempel på fast avgift jämfört med intäktsandel.</p><span className="mt-4 inline-block text-grid font-semibold">Läs guiden →</span></Link>
+        </div>
       </section>
 
       {/* FAQ */}

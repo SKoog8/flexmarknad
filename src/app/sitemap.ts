@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { url: `${SITE_URL}/sa-fungerar-det`, lastModified: CHECKED_AT, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/guider/fcr-d-och-fcr-n`, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/guider/jamfor-aggregator`, lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/om`, lastModified: CHECKED_AT, changeFrequency: "yearly", priority: 0.3 },
   ];
 }
