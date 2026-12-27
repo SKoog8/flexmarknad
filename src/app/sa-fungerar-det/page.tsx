@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HeroArt from "@/components/HeroArt";
 import { pageMetadata } from "@/lib/metadata";
 import { IconArrow } from "@/components/Icons";
 
@@ -29,6 +30,11 @@ export default function Page() {
       <p>
         En aggregator samlar resurser från hushåll i ett virtuellt kraftverk och erbjuder dem via en BSP, en leverantör av balanstjänster med avtal mot Svenska kraftnät. Ersättningen till hushållet beror på det egna avtalet.
       </p>
+
+      <figure className="not-prose my-8">
+        <HeroArt className="mx-auto w-full max-w-[420px]" />
+        <figcaption className="text-center text-sm text-ink/60 mt-1">Principbild: ett hembatteri kan hjälpa elnätet att hålla frekvensen i balans.</figcaption>
+      </figure>
 
       <h2>Marknaderna ditt batteri kan sälja på</h2>
       <div className="not-prose grid sm:grid-cols-2 gap-4 my-6">

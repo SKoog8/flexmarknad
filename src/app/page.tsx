@@ -1,5 +1,4 @@
 import Link from "next/link";
-import HeroArt from "@/components/HeroArt";
 import Hitta from "@/components/Hitta";
 import Kalkylator from "@/components/Kalkylator";
 import Faq from "@/components/Faq";
@@ -69,7 +68,7 @@ export default function Home() {
     <main>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-14 grid lg:grid-cols-[1.05fr_1fr] gap-10 items-center">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-10 sm:pb-14 grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
           <div>
             <p className="eyebrow">Uppdaterad {datum(CHECKED_AT)}</p>
             <h1 className="mt-3 text-[2.4rem] sm:text-6xl font-extrabold leading-[1.02]">
@@ -89,7 +88,18 @@ export default function Home() {
               <Stat value="FCR" label="stödtjänster för elnätet" />
             </div>
           </div>
-          <HeroArt className="w-full max-w-[560px] mx-auto drop-shadow-sm" />
+          <figure className="relative w-full max-w-[560px] mx-auto overflow-hidden rounded-[2rem] bg-mint shadow-sm">
+            {/* Static, pre-optimized WebP variants: no on-demand image processing or external URL. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/bilder/solvilla-960.webp"
+              srcSet="/bilder/solvilla-480.webp 480w, /bilder/solvilla-960.webp 960w"
+              sizes="(min-width: 1152px) 520px, (min-width: 1024px) 46vw, (min-width: 640px) 560px, calc(100vw - 32px)"
+              width={960} height={720} fetchPriority="high"
+              alt="Grön svensk villa med solpaneler på taket och ett hembatteri i ett skyddat garageutrymme"
+              className="block h-48 w-full object-cover object-[center_45%] sm:h-auto sm:aspect-[4/3]"
+            />
+            <figcaption className="absolute bottom-3 right-3 rounded-full bg-ink/80 px-3 py-1 text-[0.7rem] text-white">Illustrationsbild</figcaption>
+          </figure>
         </div>
       </section>
 
