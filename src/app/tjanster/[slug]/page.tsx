@@ -70,6 +70,23 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
       )}
 
+      {t.slug === "greenely" && (
+        <aside className="mt-6 rounded-3xl bg-butter p-5 sm:p-6">
+          <div className="flex items-start gap-3">
+            <IconWarn className="w-7 h-7 shrink-0 text-[#9a3412]" />
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-ink/70">Lägesbild kontrollerad 28 december 2026</p>
+              <h2 className="text-xl font-extrabold mt-1">Polarium: kontrollera molntjänst och garanti</h2>
+              <p className="mt-3 text-ink/85 leading-relaxed">I sin konkursinformation skriver Greenely att fjärrstyrningen av Polarium-batterier när informationen publicerades fungerade via Polariums molntjänst. Om molntjänsten upphör kan Greenely inte längre nå batteriet på det sättet. Det innebär inte att all lokal batterifunktion upphör. Aktuell och framtida drift samt möjlighet att nyansluta en viss modell är inte bekräftade här.</p>
+              <p className="mt-3 text-ink/85 leading-relaxed">Konkursförvaltaren meddelade den 18 december att bindande avtal tecknats om att överlåta verksamheten, med Invex Group som köpare av privatmarknaden och distribuerade batterisystem. Tillträdet väntas i början av 2027 efter nödvändiga godkännanden. Beskedet bekräftar inte fortsatt molndrift eller att en enskild kunds garanti övertas.</p>
+              <p className="mt-3 text-ink/85 leading-relaxed">Greenely uppger att ersättningen i befintliga VPP-avtal gäller enligt avtalet. Det är inte en garanti för framtida marknadsintäkter eller ett nytt erbjudande. Kontrollera dina egna villkor och eventuella kampanjkrav. Säljarens reklamationsansvar vid konsumentköp är skilt från tillverkarens frivilliga garanti, vars fortsättning Greenely ännu inte kunnat bekräfta.</p>
+              <p className="mt-3 font-semibold text-ink">Inför ett nytt köp: begär skriftligt besked om exakt modell och nyanslutning, molnberoendet, samt namngiven säljare, serviceansvarig och garantigivare.</p>
+              <p className="mt-3 text-sm text-ink/75">Läs <a className="underline font-semibold" href="https://support.greenely.com/sv/articles/18556033-polariums-konkurs-fragor-och-svar">Greenelys frågor och svar</a>, <a className="underline font-semibold" href="https://ackordscentralen.se/se/aktuellt/polariums-verksamhet-saljs-till-goldcup-41091-ab-under-namnandring-till-polarium-ab-och-invex-group">konkursförvaltarens besked</a> och <a className="underline font-semibold" href="https://www.konsumentverket.se/fragor-och-svar/3249414/ska-jag-anvanda-min-garanti-eller-reklamationsratt/">Konsumentverkets vägledning</a>.</p>
+            </div>
+          </div>
+        </aside>
+      )}
+
       <div className="mt-8 grid lg:grid-cols-[1.4fr_1fr] gap-6">
         <div className="card p-6 sm:p-8">
           <h2 className="text-2xl font-extrabold mb-4">Villkor i korthet</h2>

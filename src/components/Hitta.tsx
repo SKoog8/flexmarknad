@@ -18,6 +18,10 @@ function prova(t: Tjanst, omrade: Elomrade | "", marke: string, behallaElavtal: 
   else if (!t.marken.includes(marke)) krav.push({ status: "nej", text: `${marke} saknas i vår lista – fråga leverantören om aktuellt stöd` });
   else krav.push({ status: "ok", text: `${marke} finns i listan – kontrollera modell och mjukvara` });
 
+  if (t.slug === "greenely" && marke === "Polarium") {
+    krav.push({ status: "oklart", text: "Polarium: kontrollera nyanslutning av exakt modell, molntjänstens fortsatta drift och vem som ansvarar för service och garanti" });
+  }
+
   if (t.slug === "checkwatt") {
     if (behallaElavtal && checkwattAvtal === "nej") krav.push({ status: "nej", text: "Nuvarande elhandelsavtal är inte kompatibelt; byte krävs" });
     else if (behallaElavtal && checkwattAvtal === "ja") krav.push({ status: "ok", text: "Du har kontrollerat elhandelsbolaget och elområdet" });

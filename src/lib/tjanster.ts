@@ -176,6 +176,9 @@ export const TJANSTER: Tjanst[] = [
     minus: ["Bara SE3 och SE4", "Exakt modell och tillgång till nätbalansering måste bekräftas", "Kräver Greenelys elavtal"],
     url: "https://www.greenely.com/virtuella-kraftverk",
     kallor: [
+      { namn: "Greenely Support: Polariums konkurs (läst 28 december 2026)", url: "https://support.greenely.com/sv/articles/18556033-polariums-konkurs-fragor-och-svar" },
+      { namn: "Ackordscentralen: Försäljning av Polariums verksamhet, 18 december 2026", url: "https://ackordscentralen.se/se/aktuellt/polariums-verksamhet-saljs-till-goldcup-41091-ab-under-namnandring-till-polarium-ab-och-invex-group" },
+      { namn: "Konsumentverket: Garanti och reklamationsrätt", url: "https://www.konsumentverket.se/fragor-och-svar/3249414/ska-jag-anvanda-min-garanti-eller-reklamationsratt/" },
       { namn: "Greenely Support: Ansluta befintligt batteri (läst 28 december 2026)", url: "https://support.greenely.com/sv/articles/13986438-kan-jag-ansluta-mitt-befintliga-batteri-till-greenely" },
       { namn: "Greenely Support: Ersättningsunderlag", url: "https://support.greenely.com/sv/articles/9374586-vad-baseras-ersattning-pa" },
       { namn: "Greenely: Virtuella kraftverk", url: "https://www.greenely.com/virtuella-kraftverk" },
