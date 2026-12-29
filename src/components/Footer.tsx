@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import { KvittraLogo } from "./KvittraLogo";
 import { AKTIVA, CHECKED_AT } from "@/lib/tjanster";
 import { datum } from "@/lib/format";
 
@@ -37,7 +38,19 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t border-white/10 mt-12 pt-6 text-sm text-white/50 leading-relaxed">
+        <div className="mt-10 flex flex-wrap items-center gap-4 rounded-xl bg-white/[0.04] px-4 py-4 sm:px-5">
+          <a
+            href="https://www.kvittramedia.se"
+            aria-label="En sajt från Kvittra Media"
+            className="group flex flex-wrap items-center gap-4 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <span className="text-xs font-semibold uppercase tracking-wide text-white/70">En sajt från</span>
+            <span className="transition-opacity group-hover:opacity-80">
+              <KvittraLogo className="h-7 w-auto" />
+            </span>
+          </a>
+        </div>
+        <div className="border-t border-white/10 mt-8 pt-6 text-sm text-white/50 leading-relaxed">
           © {new Date().getFullYear()} Flexmarknad. Villkoren kontrollerades senast {datum(CHECKED_AT)}. Ersättningar för
           stödtjänster varierar kraftigt – inget här är ett löfte om vad ditt batteri kommer att tjäna. Vi har inga
           betalda samarbeten med tjänsterna som jämförs.
