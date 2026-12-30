@@ -18,6 +18,10 @@ function prova(t: Tjanst, omrade: Elomrade | "", marke: string, behallaElavtal: 
   else if (!t.marken.includes(marke)) krav.push({ status: "nej", text: `${marke} saknas i vår lista – fråga leverantören om aktuellt stöd` });
   else krav.push({ status: "ok", text: `${marke} finns i listan – kontrollera modell och mjukvara` });
 
+  if (t.slug === "tibber" && marke && t.marken.includes(marke)) {
+    krav.push({ status: "oklart", text: "Tibber: att kunna ansluta batteriet är inte samma sak som Grid Rewards; bekräfta exakt modell, utrustning och aktivering i appen" });
+  }
+
   if (t.slug === "greenely" && marke === "Polarium") {
     krav.push({ status: "oklart", text: "Polarium: kontrollera nyanslutning av exakt modell, molntjänstens fortsatta drift och vem som ansvarar för service och garanti" });
   }
