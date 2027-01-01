@@ -51,7 +51,7 @@ export default function Footer() {
           </a>
         </div>
         <div className="border-t border-white/10 mt-8 pt-6 text-sm text-white/50 leading-relaxed">
-          © {new Date().getFullYear()} Flexmarknad. Villkoren kontrollerades senast {datum(CHECKED_AT)}. Ersättningar för
+          © {new Intl.DateTimeFormat("sv-SE", { year: "numeric", timeZone: "Europe/Stockholm" }).format(new Date())} Flexmarknad. Grundjämförelsen kontrollerades {datum(CHECKED_AT)}; se mer aktuella käll- och kontrolldatum på respektive tjänstesida. Ersättningar för
           stödtjänster varierar kraftigt – inget här är ett löfte om vad ditt batteri kommer att tjäna. Vi har inga
           betalda samarbeten med tjänsterna som jämförs.
         </div>

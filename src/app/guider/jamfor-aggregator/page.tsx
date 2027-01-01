@@ -31,6 +31,7 @@ export default function Page() {
     <p>Vid 6 000 kr är avtalen likvärdiga i detta exempel. Under det beloppet är A billigare, över det B. Det illustrerar varför en avgiftsmodell inte kan utses till bäst utan att veta ersättningsunderlaget. Siffrorna avser inte verkliga företag och är ingen intäktsprognos.</p>
     <h2>Jämför först med att inte ha en flextjänst</h2>
     <p>Om du redan äger batteriet kan du jämföra nyttan av tjänsten med hur batteriet används idag. Värdera också möjligheten att lagra solel eller minska elkostnaderna. Räkna inte samma besparing två gånger om tjänsten behöver samma batterikapacitet.</p>
+    <p>Om nätbolaget debiterar effekt behöver du också jämföra kostnaden efter ändrat nätuttag; <Link href="/sa-fungerar-det#effektavgiften">se hur effektavgifter 2027 påverkar jämförelsen</Link>.</p>
     <p>Överväger du ett nytt batteri bör investeringen fungera även vid låg ersättning över tid. Svenska kraftnät framhåller att ersättningen varierar med marknadens förutsättningar och att ditt avtal avgör vad du får.</p>
     <div className="not-prose flex flex-wrap gap-3 my-8"><Link href="/#jamfor" className="btn-ink">Jämför tjänsterna</Link><Link href="/#kalkylator" className="btn-ghost">Prova avgiftskalkylatorn</Link></div>
     <h2>Källor och vidare läsning</h2>

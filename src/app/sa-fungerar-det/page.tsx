@@ -65,11 +65,18 @@ export default function Page() {
         <li>Finns tjänsten i ditt elområde?</li>
       </ol>
 
-      <h2>Effektavgiften</h2>
-      <p>
-        Laddar batteriet från nätet samtidigt som huset drar mycket kan din toppeffekt öka. Har ditt nätbolag en
-        effektavgift, kontrollera att tjänsten tar hänsyn till det. Kontrollera aktuell tariff hos ditt eget nätbolag.
-      </p>
+      <h2 id="effektavgiften">Effektavgifter 2027 och ditt hembatteri</h2>
+      <p><strong>Måste alla nätbolag ha effektavgift från 1 januari 2027? Nej.</strong> Ei upphävde föreskrifterna som krävde ett nationellt införande i juni 2026. Det är fortfarande tillåtet att ha en effektavgift om den följer gällande regler. En ny avgiftsmodell utreds; Ei ska redovisa förslaget senast den 12 april 2027.</p>
+      <p>Från 1 januari 2027 förtydligas också nätföretagens skyldighet att informera om nätavgifternas beräkning och hur elanvändningen påverkar kostnaden. Leta efter den aktuella prislistan och dina mätvärden hos ditt eget nätbolag.</p>
+      <p>Stödtjänsters ersättning på elmarknaden och din effektavgift på elnätsfakturan är två skilda saker. Om batteriet laddar från nätet samtidigt som huset använder mycket el, kan det uppmätta nätuttaget öka. Kontrollera därför hur styrningen fungerar ihop med just ditt nätavtal.</p>
+      <h3>Tre frågor innan du ansluter batteriet</h3>
+      <ul>
+        <li>Vilka tider räknas vid effektdebiteringen, och bygger beräkningen på en enskild topp eller ett genomsnitt av flera mätvärden?</li>
+        <li>Tar flextjänsten hänsyn till mitt nätbolags tariff och faktiskt nätuttag, även vid samtidig elbilsladdning eller uppvärmning?</li>
+        <li>Kan jag jämföra utbetald ersättning med förändringen i elnätskostnad från mina egna mätvärden och fakturor?</li>
+      </ul>
+      <p><strong>Räkneexempel:</strong> Om en tänkt tariff debiterar 80 kr per kW på den högsta uppmätta medeleffekten under månaden, kostar en ökning från 5 till 8 kW ytterligare 240 kr den månaden (3 × 80 kr). Vid en annan mätperiod eller beräkning blir utfallet ett annat. Detta är inte en faktisk tariff eller prognos.</p>
+      <p className="text-sm">Reglerna kontrollerades den 1 januari 2027 mot Energimarknadsinspektionens aktuella vägledning.</p>
 
       <div className="not-prose mt-10">
         <Link href="/#hitta" className="btn-ink">Hitta tjänst för ditt batteri <IconArrow /></Link>
@@ -82,6 +89,9 @@ export default function Page() {
         <li><a href="https://www.svk.se/om-kraftsystemet/om-systemansvaret/verktyg-for-systemdrift/stodtjanster-och-avhjalpande-atgarder/sa-kan-du-som-privatperson-bidra-med-stodtjanster/">Svenska kraftnät: Så kan du som privatperson bidra med stödtjänster</a></li>
         <li><a href="https://mimer.svk.se/PrimaryRegulation/PrimaryRegulationIndex">Svenska kraftnät: Prisdatabasen Mimer</a></li>
         <li><a href="https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik.4.676f4884175c97df4192870.html">Skatteverket: Skattereduktion för grön teknik</a></li>
+        <li><a href="https://ei.se/konsument/el/elnatsavgiften-och-elnatsreglering/effektavgifter">Ei: Effektavgifter och upphävda föreskrifter</a></li>
+        <li><a href="https://ei.se/om-oss/nyheter/2026/2026-11-06-vissa-regler-om-elnatsavgifter-upphor-att-galla-den-1-januari-2027">Ei: Nya elmarknadslagen från 1 januari 2027</a></li>
+        <li><a href="https://ei.se/om-oss/nyheter/2026/2026-06-08-nya-foreskrifter-ska-forbattra-elnatsforetags-information-till-elanvandare">Ei: Nya informationskrav på nätföretag</a></li>
       </ul>
     </main>
   );

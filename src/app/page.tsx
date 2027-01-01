@@ -5,7 +5,7 @@ import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import { Chip, StatusChip, TjanstMark } from "@/components/Badge";
 import { IconArrow, IconBattery, IconCoins, IconPool, IconWarn, IconWave } from "@/components/Icons";
-import { AKTIVA, CHECKED_AT, TJANSTER } from "@/lib/tjanster";
+import { AKTIVA, TJANSTER } from "@/lib/tjanster";
 import { datum } from "@/lib/format";
 import { SITE_URL } from "@/lib/site";
 
@@ -58,6 +58,10 @@ const FAQ = [
     a: "FCR-D används sällan fullt ut, så batteriet står mest i beredskap. FCR-N och spotprisoptimering ger fler laddcykler. Kontrollera vad garantin säger om antal cykler eller total energi.",
   },
   {
+    q: "Måste alla ha effektavgift 2027?",
+    a: "Nej. Energimarknadsinspektionen tog bort kravet på ett nationellt införande i juni 2026. Effektavgifter är däremot inte förbjudna, och ditt nätbolag kan ha kvar eller införa en sådan modell. Kontrollera din aktuella tariff och hur batteriets styrning påverkar uppmätt nätuttag.",
+  },
+  {
     q: "Får jag behålla grön teknik-avdraget om batteriet säljer stödtjänster?",
     a: "Skatteverket anger att batteriet helt eller delvis ska användas för lagring av egenproducerad el. Övriga krav för skattereduktion måste också vara uppfyllda; kontrollera din installation mot aktuella regler.",
   },
@@ -70,7 +74,7 @@ export default function Home() {
       <section className="relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-10 sm:pb-14 grid lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
           <div>
-            <p className="eyebrow">Uppdaterad {datum(CHECKED_AT)}</p>
+            <p className="eyebrow">Guide uppdaterad {datum("2027-01-01")}</p>
             <h1 className="mt-3 text-[2.4rem] sm:text-6xl font-extrabold leading-[1.02]">
               Låt ditt hembatteri <span className="relative whitespace-nowrap">tjäna pengar<svg className="absolute -bottom-1 left-0 w-full h-2.5" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c30-6 60-6 98-2s70 2 98-4" fill="none" stroke="#c8f03c" strokeWidth="6" strokeLinecap="round" /></svg></span> – välj rätt tjänst
             </h1>
@@ -188,10 +192,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Marknaden 2026 */}
+      {/* Historisk marknadsutveckling */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 grid lg:grid-cols-[1fr_1.1fr] gap-10 items-center">
         <div>
-          <p className="eyebrow">Marknaden 2026</p>
+          <p className="eyebrow">Historisk marknadsutveckling 2022–2026</p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold">Priserna har rasat – räkna försiktigt</h2>
           <p className="mt-4 text-ink/75 leading-relaxed">
             Svenska kraftnät behöver ungefär lika mycket reserver som förut, men antalet batterier som vill sälja har

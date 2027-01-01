@@ -40,7 +40,9 @@ export interface Tjanst {
   minus: string[];
   url: string;
   kallor: { namn: string; url: string }[];
+  /** Datum för senaste fullständiga genomgång; enskilda kompletteringar dateras i källan. */
   checkedAt: string;
+  updatedAt?: string;
 }
 
 export const TJANSTER: Tjanst[] = [
@@ -53,7 +55,7 @@ export const TJANSTER: Tjanst[] = [
     kort: "Aggregator för villabatterier. Fungerar med många växelriktare och kompatibla elhandelsbolag, men kräver en styrbox.",
     elavtalKrav: null,
     elomraden: ["SE1", "SE2", "SE3", "SE4"],
-    hardvara: "Styrboxen CM10, ca 8 000–10 000 kr efter grönt avdrag, plus installation",
+    hardvara: "Kontrollenheten CM10 installeras av ett partnerföretag. Begär offert på enhet och installation; totalpris och eventuellt grönt avdrag beror på installationen.",
     manadsavgift: "60 kr/mån",
     andel: "80 % efter CheckWatt och servicepartnerns andel; före eventuell ytterligare avgift från balansansvarig",
     andelTal: 0.8,
@@ -67,8 +69,8 @@ export const TJANSTER: Tjanst[] = [
     elbil: false,
     plus: [
       "Du kan behålla elavtalet om elhandelsbolaget är kompatibelt i ditt elområde",
-      "Bredast stöd för växelriktare",
-      "Säljer flest olika stödtjänster och lokal flexibilitet",
+      "Stöd för flera växelriktarmärken; exakt modell måste kontrolleras",
+      "Utbud av flera stödtjänster och lokal flexibilitet",
       "Tydligt publicerad avgiftsmodell",
     ],
     minus: ["Styrboxen kostar flera tusen kronor", "Månadsavgift även månader då batteriet tjänar lite"],
@@ -76,10 +78,11 @@ export const TJANSTER: Tjanst[] = [
     kallor: [
       { namn: "CheckWatt: Vanliga frågor (avgifter och avtal, avsnitt kontrollerade 26 december 2026)", url: "https://checkwatt.com/sv/faq-vanliga-fragor/" },
       { namn: "CheckWatt: Kompatibla elhandelsbolag", url: "https://checkwatt.se/pdf/KP_elhandelsbolag_kompatibilitet.pdf" },
-      { namn: "CheckWatt: Anslut dig", url: "https://checkwatt.com/sv/anslut-dig-till-checkwatt/" },
+      { namn: "CheckWatt: Anslut dig (CM10 och installation kontrollerade 1 januari 2027)", url: "https://checkwatt.com/sv/anslut-dig-till-checkwatt/" },
       { namn: "Hemsol: Aggregatorer 2026", url: "https://hemsol.se/solceller/solcellsbatteri/stodtjanster/aggregator/" },
     ],
     checkedAt: "2026-12-16",
+    updatedAt: "2027-01-01",
   },
   {
     slug: "tibber",
