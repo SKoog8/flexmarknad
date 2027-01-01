@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { JetBrains_Mono, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const sans = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-sans", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-mono", display: "swap" });
+// The same Latin font files as the previous production deployment, bundled locally to
+// avoid a build-time Google Fonts request. Both fonts are licensed under SIL OFL 1.1.
+const sans = localFont({ src: "./fonts/Manrope.woff2", weight: "400 800", style: "normal", variable: "--font-sans", display: "swap" });
+const mono = localFont({ src: "./fonts/JetBrainsMono.woff2", weight: "400 600", style: "normal", variable: "--font-mono", display: "swap", adjustFontFallback: false });
 
 const title = "Flexmarknad – jämför tjänster som låter ditt hembatteri tjäna pengar";
 const description =
